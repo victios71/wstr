@@ -1,0 +1,14 @@
+# krill.toml — package manifest (krill)
+[package]
+name = "wstr"
+version = "1.0.0"
+edition = "0.14"
+kind = "lib"
+description = "Utilidades de strings para Whale: split, join, trim, starts/ends, replace, pad, case"
+license = "MIT"
+authors = ["tidebits"]
+keywords = ["string", "text", "util"]
+readme = "README.md"
+main = "src/lib.whale"
+
+[dependencies]

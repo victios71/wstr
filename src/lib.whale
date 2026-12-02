@@ -1,0 +1,62 @@
+// wstr 1.0 — string utilities for Whale
+// author handle: tidebits · published via victios71
+const WSTR_VER = 1;
+
+fn wstr_info() ptr { return "wstr 1.0 · tidebits"; }
+fn wstr_len(s: ptr) i64 { return strlen(s); }
+fn wstr_eq(a: ptr, b: ptr) i64 { return str_eq(a, b); }
+fn wstr_is_empty(s: ptr) i64 {
+  if (strlen(s) < 1) { return 1; }
+  return 0;
+}
+fn wstr_starts_with(s: ptr, pre: ptr) i64 {
+  var n: i64 = strlen(pre);
+  if (n > strlen(s)) { return 0; }
+  if (n < 1) { return 1; }
+  return str_eq(slice(s, 0, n), pre);
+}
+fn wstr_ends_with(s: ptr, suf: ptr) i64 {
+  var ns: i64 = strlen(s);
+  var nf: i64 = strlen(suf);
+  if (nf > ns) { return 0; }
+  if (nf < 1) { return 1; }
+  return str_eq(slice(s, ns - nf, nf), suf);
+}
+fn wstr_contains(s: ptr, sub: ptr) i64 {
+  if (str_find(s, sub) < 0) { return 0; }
+  return 1;
+}
+fn wstr_index_of(s: ptr, sub: ptr) i64 { return str_find(s, sub); }
+fn wstr_repeat(s: ptr, n: i64) ptr {
+  var out: ptr = "";
+  var i: i64 = 0;
+  while (i < n) { out = concat(out, s); i = i + 1; }
+  return out;
+}
+fn wstr_pad_left(s: ptr, width: i64, ch: ptr) ptr {
+  var n: i64 = strlen(s);
+  if (n >= width) { return s; }
+  return concat(wstr_repeat(ch, width - n), s);
+}
+fn wstr_pad_right(s: ptr, width: i64, ch: ptr) ptr {
+  var n: i64 = strlen(s);
+  if (n >= width) { return s; }
+  return concat(s, wstr_repeat(ch, width - n));
+}
+fn wstr_join2(a: ptr, sep: ptr, b: ptr) ptr { return concat(concat(a, sep), b); }
+fn wstr_join3(a: ptr, sep: ptr, b: ptr, c: ptr) ptr {
+  return concat(concat(concat(concat(a, sep), b), sep), c);
+}
+fn wstr_trim_left_space(s: ptr) ptr {
+  var n: i64 = strlen(s);
+  var i: i64 = 0;
+  while (i < n) {
+    var c: i64 = char_at(s, i);
+    if (c != 32) { if (c != 9) { return slice(s, i, n - i); } }
+    i = i + 1;
+  }
+  return "";
+}
+fn wstr_slice(s: ptr, start: i64, n: i64) ptr { return slice(s, start, n); }
+fn wstr_substr(s: ptr, start: i64) ptr { return substr(s, start); }
+fn wstr_cmp(a: ptr, b: ptr) i64 { return str_cmp(a, b); }
